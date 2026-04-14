@@ -1,0 +1,85 @@
+.modal-overlay, .custom-modal-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15, 23, 42, 0.3); /* Softer overlay */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 9999; display: flex; align-items: center; justify-content: center;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content, .custom-confirm-modal {
+  background: var(--card-bg); 
+  border: 1px solid var(--card-border); 
+  
+  /* NEW: Matching color accent for modals */
+  border-top: 4px solid var(--primary);
+  
+  padding: 32px;
+  border-radius: 16px; 
+  width: 100%; 
+  max-width: 440px; 
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1), 0 10px 20px -5px rgba(0, 0, 0, 0.05);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+  text-align: left; 
+}
+
+body.dark-mode .modal-content, body.dark-mode .custom-confirm-modal {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+}
+
+.custom-confirm-modal h3, .modal-content h3 { 
+  margin-top: 0; color: var(--text-main); font-size: 1.3rem; margin-bottom: 20px; font-weight: 800;
+}
+
+.custom-confirm-modal p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 25px; }
+
+.modal-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+.custom-confirm-modal .modal-actions { justify-content: center; }
+
+.cancel-btn {
+  background: var(--bg-primary);
+  border: 1px solid var(--card-border);
+  color: var(--text-muted);
+  border-radius: 12px; /* Matches your Save button radius */
+  padding: 10px 24px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.cancel-btn:hover {
+  border-color: #ef4444; /* Soft red hint on hover */
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+}
+body.dark-mode .cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.primary-btn, .save-btn {
+  background: var(--primary); color: #fff; border: none; padding: 10px 24px;
+  border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+}
+.primary-btn:hover, .save-btn:hover { background: var(--primary-hover); box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4); transform: translateY(-1px); }
+
+.modal-content form { display: flex; flex-direction: column; gap: 16px; }
+
+/* THE FIX: Crisp inputs with focus rings */
+.modal-content input, .modal-content textarea, .modal-content select, .modal-input {
+  width: 100%; padding: 12px 16px; border-radius: 10px; 
+  border: 1px solid var(--card-border);
+  background: var(--card-bg); /* Pure white background */
+  color: var(--text-main); font-family: inherit; font-size: 0.95rem; outline: none; box-sizing: border-box; 
+  transition: all 0.2s;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02); /* Very subtle inner shadow */
+}
+
+.modal-content input:focus, .modal-content textarea:focus, .modal-content select:focus, .modal-input:focus {
+  border-color: var(--primary);
+  background: var(--card-bg);
+  /* Beautiful SaaS focus ring */
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15), inset 0 1px 2px rgba(0,0,0,0.02);
+}
+.modal-content textarea { resize: vertical; min-height: 100px; line-height: 1.5; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(15px) scale(0.98); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }

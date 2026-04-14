@@ -1,0 +1,258 @@
+/* --- Sidebar Base Container --- */
+.sidebar {
+  position: fixed;
+  top: 70px;
+  bottom: 0;
+  left: -280px;
+  width: 280px;
+  height: calc(100vh - 70px);
+  z-index: 1000;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.85); /* Slightly more opaque for better contrast */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid var(--card-border);
+}
+
+/* --- Slide-in Logic --- */
+.sidebar.open {
+  left: 0;
+  box-shadow: 4px 0 25px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* --- Navigation Section & Custom Scrollbar --- */
+.sidebar-nav {
+  flex: 1;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-nav::-webkit-scrollbar { width: 5px; }
+.sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 10px;
+}
+
+/* --- Section Labels --- */
+.nav-section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin: 24px 12px 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --- Navigation & Project Items --- */
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.nav-item:hover {
+  background: rgba(99, 102, 241, 0.08); /* More vibrant hover tint */
+  color: var(--primary);
+  transform: translateX(6px); /* Stronger movement for a "cool" feel */
+}
+
+/* THE FIX: Vibrant active state with indigo gradient */
+.nav-item.active, .active-project {
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.15), transparent) !important;
+  color: var(--primary) !important;
+  font-weight: 700;
+  border-left: 4px solid var(--primary);
+  border-radius: 4px 12px 12px 4px;
+}
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.project-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  min-width: 10px;
+  /* Added a subtle glow to the color dots */
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.3);
+}
+
+.project-name {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --- Action Buttons Container --- */
+.project-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  flex-shrink: 0;
+}
+
+.nav-item:hover .project-actions {
+  opacity: 1;
+}
+
+/* --- Inline Renaming Input --- */
+.inline-rename-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.inline-rename-input {
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  color: var(--text-main);
+  font-size: 0.9rem;
+  padding: 4px 8px;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* --- Buttons & Icons --- */
+.add-project-inline {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  padding: 4px;
+  transition: all 0.2s;
+}
+
+.add-project-inline:hover {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--primary);
+}
+
+.edit-project-btn, .delete-project-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 6px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.edit-project-btn:hover {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--primary);
+  transform: scale(1.1);
+}
+
+.delete-project-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  transform: scale(1.1);
+}
+
+/* --- Sidebar Footer & User Profile --- */
+.sidebar-footer {
+  padding: 16px;
+  /* Added a soft gradient tint to the footer */
+  background: linear-gradient(to bottom, transparent, rgba(99, 102, 241, 0.03));
+  border-top: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.user-profile { display: flex; align-items: center; gap: 12px; }
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--primary), #a855f7);
+  color: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.user-info { display: flex; flex-direction: column; }
+.user-name { font-weight: 700; color: var(--text-main); font-size: 0.9rem; }
+.user-role { font-size: 0.75rem; color: var(--text-muted); }
+
+.logout-btn-icon {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.logout-btn-icon:hover {
+  background: rgba(239, 68, 68, 0.08);
+  color: #ef4444;
+  transform: rotate(-10deg);
+}
+
+/* --- Dark Mode Overrides (Maintains visibility) --- */
+body.dark-mode .sidebar {
+  background: rgba(8, 11, 18, 0.85);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 5px 0 25px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); }
+body.dark-mode .sidebar-footer { background: rgba(0, 0, 0, 0.2); }
+body.dark-mode .nav-item:hover { background: rgba(255, 255, 255, 0.03); }
+body.dark-mode .active-project { background: linear-gradient(90deg, rgba(99, 102, 241, 0.15), transparent) !important; }
+body.dark-mode .inline-rename-input {
+  background: rgba(0, 0, 0, 0.3);
+  color: #f8fafc;
+}
